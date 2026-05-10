@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Particle Kineticist</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="canvas-container"></div>
+
+    <!-- Left: Size bar -->
+    <div class="side-hud left-hud">
+        <div class="hud-label">SIZE</div>
+        <div class="bar-track">
+            <div class="bar-fill" id="size-bar"></div>
+            <div class="bar-thumb" id="size-thumb"></div>
+        </div>
+        <div class="hud-value" id="size-value">1.0×</div>
+    </div>
+
+    <!-- Right: Shape selector -->
+    <div class="side-hud right-hud">
+        <div class="hud-label">SHAPE</div>
+        <div class="shape-list" id="shape-list"></div>
+    </div>
+
+    <!-- Bottom centre: gesture hint -->
+    <div class="bottom-hint" id="bottom-hint">Raise left hand to begin</div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

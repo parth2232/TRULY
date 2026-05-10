@@ -1,0 +1,335 @@
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background:#000;
+  overflow:hidden;
+  font-family:'Segoe UI', system-ui, sans-serif;
+  color:#fff;
+  user-select:none;
+  height:100vh;
+  width:100vw;
+}
+
+/* ══ TAB BAR ══ */
+#tabBar {
+  position:fixed;
+  top:0; left:0; right:0;
+  height:48px;
+  background:rgba(0,0,0,0.9);
+  border-bottom:1px solid rgba(255,255,255,0.1);
+  display:flex;
+  align-items:center;
+  padding:0 20px;
+  gap:8px;
+  z-index:1000;
+}
+.tab {
+  padding:6px 20px;
+  border:1px solid rgba(255,255,255,0.15);
+  background:transparent;
+  color:rgba(255,255,255,0.5);
+  border-radius:20px;
+  cursor:pointer;
+  font-size:13px;
+  letter-spacing:1px;
+  transition:all 0.2s;
+}
+.tab:hover { color:#fff; border-color:rgba(255,255,255,0.4); }
+.tab.active {
+  background:rgba(167,139,250,0.25);
+  border-color:#a78bfa;
+  color:#fff;
+}
+
+/* ══ MODE PAGES ══ */
+.mode-page {
+  position:fixed;
+  top:48px; left:0; right:0; bottom:0;
+  display:none;
+}
+.mode-page.active { display:block; }
+
+/* ══════════════════
+   PARTICLE MODE
+══════════════════ */
+#canvas-container {
+  position:absolute;
+  inset:0;
+}
+#threeCanvas {
+  display:block;
+  width:100%;
+  height:100%;
+}
+#hud {
+  position:absolute;
+  top:12px; left:16px;
+  font-size:12px;
+  z-index:10;
+  pointer-events:none;
+}
+#hud h1 {
+  font-size:20px; letter-spacing:6px; margin-bottom:8px;
+  background:linear-gradient(90deg,#ff6ec7,#a78bfa,#67e8f9);
+  -webkit-background-clip:text; background-clip:text;
+  -webkit-text-fill-color:transparent; color:transparent;
+}
+.hud-row { margin:2px 0; opacity:0.75; }
+.hud-val { color:#67e8f9; font-weight:bold; }
+
+#sizeHud {
+  position:absolute;
+  top:50%; right:16px;
+  transform:translateY(-50%);
+  display:flex; flex-direction:column; align-items:center; gap:6px;
+  pointer-events:none; z-index:10;
+}
+.size-label { font-size:0.55rem; letter-spacing:3px; opacity:0.4; }
+#sizeTrack {
+  width:4px; height:130px;
+  background:rgba(255,255,255,0.07);
+  border-radius:4px; position:relative; overflow:hidden;
+}
+#sizeFill {
+  position:absolute; bottom:0; left:0; width:100%; height:33%;
+  background:linear-gradient(to top,#00d4ff,#a78bfa);
+  border-radius:4px; transition:height 0.1s;
+}
+#sizeVal { font-size:0.65rem; opacity:0.5; }
+
+#gestureBadge {
+  position:absolute; top:50%; left:50%;
+  transform:translate(-50%,-50%) scale(0);
+  font-size:48px; z-index:20; opacity:0; pointer-events:none;
+  transition:transform 0.2s cubic-bezier(0.34,1.56,0.64,1), opacity 0.4s;
+}
+
+#videoContainer {
+  position:absolute; bottom:68px; right:16px;
+  width:160px; height:120px;
+  border:1px solid rgba(255,255,255,0.2);
+  border-radius:10px; overflow:hidden;
+  z-index:10;
+}
+#video {
+  width:100%; height:100%;
+  object-fit:cover; transform:scaleX(-1);
+  display:block;
+}
+#handCanvas {
+  position:absolute; top:0; left:0;
+  width:100%; height:100%;
+  transform:scaleX(-1);
+}
+
+#controls {
+  position:absolute; bottom:12px; left:12px;
+  display:flex; gap:8px; z-index:10;
+}
+.btn {
+  padding:6px 14px;
+  border:1px solid rgba(255,255,255,0.2);
+  background:rgba(255,255,255,0.07);
+  color:#fff; border-radius:20px; cursor:pointer;
+  font-size:12px;
+  transition:all 0.2s;
+}
+.btn:hover, .btn.active {
+  background:rgba(255,255,255,0.18);
+  border-color:#a78bfa;
+}
+#spinArcCanvas {
+  position:absolute; bottom:80px; left:50%;
+  transform:translateX(-50%);
+  z-index:15; pointer-events:none;
+  width:80px; height:80px;
+}
+
+/* ══════════════════
+   DRAW MODE
+══════════════════ */
+#modeDraw { display:none; }
+#modeDraw.active { display:block; }
+
+#drawLayout {
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:row;
+}
+
+/* Left drawing panel — fixed width */
+#drawPanel {
+  width:380px;
+  flex-shrink:0;
+  height:100%;
+  background:#080818;
+  border-right:1px solid rgba(255,255,255,0.08);
+  display:flex;
+  flex-direction:column;
+}
+
+#drawToolbar {
+  flex-shrink:0;
+  padding:14px 14px 10px;
+  border-bottom:1px solid rgba(255,255,255,0.07);
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+}
+.draw-title {
+  font-size:13px; letter-spacing:2px; opacity:0.7; font-weight:600;
+}
+.draw-tools { display:flex; gap:6px; }
+.tool-btn {
+  padding:5px 12px;
+  border:1px solid rgba(255,255,255,0.15);
+  background:rgba(255,255,255,0.05);
+  color:#fff; border-radius:10px; cursor:pointer;
+  font-size:12px; transition:all 0.15s;
+}
+.tool-btn:hover { background:rgba(255,255,255,0.12); }
+.tool-btn.active { background:rgba(167,139,250,0.3); border-color:#a78bfa; }
+.draw-colors { display:flex; gap:7px; align-items:center; }
+.color-swatch {
+  width:22px; height:22px; border-radius:50%;
+  cursor:pointer; border:2px solid transparent;
+  transition:transform 0.15s, border-color 0.15s;
+  flex-shrink:0;
+}
+.color-swatch:hover { transform:scale(1.2); }
+.color-swatch.active { border-color:#fff; transform:scale(1.15); }
+.size-row {
+  display:flex; align-items:center; gap:8px;
+  font-size:11px; opacity:0.7;
+}
+.size-row input { flex:1; accent-color:#a78bfa; cursor:pointer; }
+
+/* The actual drawing area */
+#drawCanvasWrap {
+  flex:1;
+  position:relative;
+  background:#050510;
+  overflow:hidden;
+  /* Critical: give it a minimum size */
+  min-height:200px;
+}
+#drawCanvas {
+  /* Sized by JS to exact pixel dimensions */
+  display:block;
+  position:absolute;
+  top:0; left:0;
+  cursor:crosshair;
+  touch-action:none;
+}
+#drawHint {
+  position:absolute; top:50%; left:50%;
+  transform:translate(-50%,-50%);
+  text-align:center; font-size:13px;
+  opacity:0.2; line-height:1.9;
+  pointer-events:none; white-space:nowrap;
+}
+
+#drawActions {
+  flex-shrink:0;
+  padding:12px 14px;
+  border-top:1px solid rgba(255,255,255,0.07);
+  display:flex; gap:10px;
+}
+.action-btn {
+  flex:1; padding:10px 8px;
+  border:1px solid rgba(255,255,255,0.15);
+  background:rgba(255,255,255,0.06);
+  color:#fff; border-radius:10px; cursor:pointer;
+  font-size:13px; letter-spacing:1px;
+  transition:all 0.2s;
+}
+.action-btn:hover { background:rgba(255,255,255,0.14); }
+.action-btn.primary {
+  background:linear-gradient(135deg,rgba(167,139,250,0.35),rgba(103,232,249,0.35));
+  border-color:#a78bfa; font-weight:600;
+}
+.action-btn.primary:hover {
+  background:linear-gradient(135deg,rgba(167,139,250,0.55),rgba(103,232,249,0.55));
+}
+
+/* Right 3D scene */
+#drawScene {
+  flex:1;
+  position:relative;
+  background:#000;
+  height:100%;
+  overflow:hidden;
+}
+#threeCanvasDraw {
+  display:block;
+  position:absolute;
+  top:0; left:0;
+  /* Sized by JS */
+}
+#drawSceneLabel {
+  position:absolute; top:12px; left:14px;
+  font-size:11px; letter-spacing:2px; opacity:0.4;
+  z-index:5; pointer-events:none;
+}
+#drawVideoPip {
+  position:absolute; bottom:12px; right:12px;
+  width:150px; height:112px;
+  border:1px solid rgba(255,255,255,0.2);
+  border-radius:10px; overflow:hidden;
+  z-index:10;
+}
+#video2 {
+  width:100%; height:100%;
+  object-fit:cover; transform:scaleX(-1);
+  display:block;
+}
+#handCanvas2 {
+  position:absolute; top:0; left:0;
+  width:100%; height:100%;
+  transform:scaleX(-1);
+}
+#drawGestureBadge {
+  position:absolute; top:50%; left:50%;
+  transform:translate(-50%,-50%) scale(0);
+  font-size:40px; z-index:20; opacity:0; pointer-events:none;
+  transition:transform 0.2s cubic-bezier(0.34,1.56,0.64,1), opacity 0.4s;
+}
+#drawInstructions {
+  position:absolute; top:12px; right:12px;
+  font-size:11px; line-height:2; opacity:0.4;
+  pointer-events:none; z-index:5;
+}
+#drawShapeList {
+  position:absolute; bottom:12px; left:12px;
+  display:flex; flex-direction:column; gap:5px; z-index:5;
+}
+.shape-pill {
+  padding:3px 10px;
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.12);
+  border-radius:10px; font-size:11px; opacity:0.6;
+}
+.shape-pill.grabbed { border-color:#a78bfa; opacity:1; }
+
+/* ══ LOADING ══ */
+#loading {
+  position:fixed; inset:0; background:#000;
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  color:#fff; z-index:9999; gap:16px;
+  font-size:14px; letter-spacing:2px;
+}
+#loading h2 {
+  font-size:26px; letter-spacing:8px;
+  background:linear-gradient(90deg,#ff6ec7,#a78bfa,#67e8f9);
+  -webkit-background-clip:text; background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.spinner {
+  width:38px; height:38px;
+  border:3px solid rgba(255,255,255,0.1);
+  border-top-color:#a78bfa; border-radius:50%;
+  animation:spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform:rotate(360deg); } }

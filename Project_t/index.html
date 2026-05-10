@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>✨ TRULY</title>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<div id="loading">
+  <h2>TRULY</h2>
+  <div class="spinner"></div>
+  <span id="loadingMsg">Loading…</span>
+</div>
+
+<!-- TAB BAR -->
+<div id="tabBar">
+  <button class="tab active" id="tabParticle" onclick="switchTab('particle')">✨ Particle Mode</button>
+  <button class="tab"        id="tabDraw"     onclick="switchTab('draw')">✏️ Draw Mode</button>
+</div>
+
+<!-- ══ PARTICLE MODE ══ -->
+<div id="modeParticle" class="mode-page active">
+  <div id="canvas-container">
+    <canvas id="threeCanvas"></canvas>
+  </div>
+  <div id="hud">
+    <h1>TRULY</h1>
+    <div class="hud-row">Template: <span class="hud-val" id="hudTemplate">HEART</span></div>
+    <div class="hud-row">Gesture:  <span class="hud-val" id="hudGesture">—</span></div>
+    <div class="hud-row">Spread:   <span class="hud-val" id="hudSpread">1.0</span></div>
+    <div class="hud-row">FPS:      <span class="hud-val" id="hudFPS">—</span></div>
+    <div style="margin-top:10px;font-size:10px;opacity:0.35;line-height:1.9;">
+      ✋/✊ + height = size<br>
+      🔄 Spin wrist = shape<br>
+      ✌️ Peace = cycle<br>
+      ☝️ Point = explode
+    </div>
+  </div>
+  <div id="sizeHud">
+    <div class="size-label">SIZE</div>
+    <div id="sizeTrack"><div id="sizeFill"></div></div>
+    <div id="sizeVal">1.0×</div>
+  </div>
+  <div id="gestureBadge"></div>
+  <div id="videoContainer">
+    <video id="video" playsinline></video>
+    <canvas id="handCanvas"></canvas>
+  </div>
+  <div id="controls">
+    <button class="btn active" data-template="heart"  onclick="switchTemplate('heart')">❤️ Heart</button>
+    <button class="btn"        data-template="truly"  onclick="switchTemplate('truly')">✨ TRULY</button>
+    <button class="btn"        data-template="galaxy" onclick="switchTemplate('galaxy')">🌌 Galaxy</button>
+    <button class="btn"        data-template="dna"    onclick="switchTemplate('dna')">🧬 DNA</button>
+    <button class="btn"        id="audioBtn"          onclick="toggleAudio()">🎵 Music</button>
+  </div>
+  <canvas id="spinArcCanvas" width="80" height="80"></canvas>
+</div>
+
+<!-- ══ DRAW MODE ══ -->
+<div id="modeDraw" class="mode-page">
+  <div id="drawLayout">
+
+    <!-- Left panel -->
+    <div id="drawPanel">
+      <div id="drawToolbar">
+        <span class="draw-title">✏️ Draw Your Shape</span>
+        <div class="draw-tools">
+          <button class="tool-btn active" id="toolPen"    onclick="setTool('pen')">🖊 Pen</button>
+          <button class="tool-btn"        id="toolEraser" onclick="setTool('eraser')">🧹 Erase</button>
+          <button class="tool-btn"                        onclick="clearDrawing()">🗑 Clear</button>
+        </div>
+        <div class="draw-colors">
+          <div class="color-swatch active" style="background:#00d4ff" data-color="#00d4ff"></div>
+          <div class="color-swatch"        style="background:#ff6ec7" data-color="#ff6ec7"></div>
+          <div class="color-swatch"        style="background:#a78bfa" data-color="#a78bfa"></div>
+          <div class="color-swatch"        style="background:#34d399" data-color="#34d399"></div>
+          <div class="color-swatch"        style="background:#fbbf24" data-color="#fbbf24"></div>
+          <div class="color-swatch"        style="background:#ffffff" data-color="#ffffff"></div>
+        </div>
+        <div class="size-row">
+          <label>Brush</label>
+          <input type="range" id="brushSize" min="2" max="40" value="8" oninput="updateBrush()"/>
+          <span id="brushVal">8px</span>
+        </div>
+      </div>
+
+      <div id="drawCanvasWrap">
+        <canvas id="drawCanvas"></canvas>
+        <div id="drawHint">Draw anything here →<br>then press <b>Send to 3D ✨</b></div>
+      </div>
+
+      <div id="drawActions">
+        <button class="action-btn primary" onclick="sendTo3D()">✨ Send to 3D</button>
+        <button class="action-btn"         onclick="clearDrawing()">🗑 Clear</button>
+      </div>
+    </div>
+
+    <!-- Right 3D scene -->
+    <div id="drawScene">
+      <div id="drawSceneLabel">3D Scene — <span id="drawCount">0</span> shapes</div>
+      <canvas id="threeCanvasDraw"></canvas>
+      <div id="drawVideoPip">
+        <video id="video2" playsinline></video>
+        <canvas id="handCanvas2"></canvas>
+      </div>
+      <div id="drawGestureBadge"></div>
+      <div id="drawInstructions">
+        🤏 Pinch = grab shape<br>
+        ✋ Open = release<br>
+        ✊ Fist = delete nearest<br>
+        ☝️ Point = explode
+      </div>
+      <div id="drawShapeList"></div>
+    </div>
+
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"                 crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"   crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+<script src="js/main.js"></script>
+<script src="js/draw.js"></script>
+</body>
+</html>
